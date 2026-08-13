@@ -32,4 +32,4 @@ for repo_dict in repo_dicts:
 title = "Most-Starred Java Projects on GitHub"
 labels = {'x': 'Repository', 'y': 'Stars'}
 fig = ex.bar(x=repo_names, y=stars, title=title, labels=labels)
-fig.show()
+fig.write_html("java_repos.html")
