@@ -11,7 +11,7 @@ import plotly.express as ex
 
 # Make an API call and check the response.
 url = "https://api.github.com/search/repositories"
-url += "?q=language:python+sort:stars+stars:>10000"
+url += "?q=language:java+sort:stars+stars:>10000"
 
 headers = {"Accept": "application/vnd.github.v3+json"}
 r = requests.get(url, headers=headers)
@@ -29,5 +29,7 @@ for repo_dict in repo_dicts:
     stars.append(repo_dict['stargazers_count'])
 
 # Make visualization.
-fig = ex.bar(x=repo_names, y=stars)
+title = "Most-Starred Java Projects on GitHub"
+labels = {'x': 'Repository', 'y': 'Stars'}
+fig = ex.bar(x=repo_names, y=stars, title=title, labels=labels)
 fig.show()
